@@ -114,13 +114,16 @@ body {
   background: var(--cover-bg, var(--color-ink)); }
 .light .reveal-cover { --cover-bg: var(--color-cream); }
 
-/* ---------- Cursor (transform-only: dot follows instantly, ring eases) ---------- */
+/* ---------- Cursor (transform-only: dot follows instantly, ring eases) ----------
+   The ring element ONLY moves (translate3d from JS). Its look and its hover scale live on ::before,
+   so scaling can never multiply the translation and push the ring away from the pointer. */
 .cursor, .cursor-ring { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 120; opacity: 0; will-change: transform; transition: opacity .3s; }
 .cursor { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--color-gold); }
-.cursor-ring { width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 1px solid var(--color-gold);
-  transition: opacity .3s, scale .45s var(--ease-out-expo), background-color .3s; }
+.cursor-ring { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+.cursor-ring::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--color-gold);
+  transition: transform .45s var(--ease-out-expo), background-color .3s; }
 .cursor.is-active, .cursor-ring.is-active { opacity: 1; }
-.cursor-ring.is-hover { scale: 1.5; background-color: rgb(217 176 112 / 0.16); }
+.cursor-ring.is-hover::before { transform: scale(1.5); background-color: rgb(217 176 112 / 0.16); }
 @media (hover: none), (pointer: coarse) { .cursor, .cursor-ring { display: none; } }
 @media (hover: hover) and (pointer: fine) { html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; } }
 
