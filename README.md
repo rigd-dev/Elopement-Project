@@ -66,7 +66,18 @@ Pendiente: no se incluyó video de portada; la portada usa un zoom lento (Ken Bu
 
 Paleta romántica: palo de rosa oscuro `#2A1418`, vino `#4B1D2B`, crema `#FBF4EC`, rubor `#F3D9D2`, rosa `#C77B8C` / `#9A4054`, dorado champán `#D9B070`, con el verde pino `#1D3B2F` solo como acento en la sección del lugar. Se definen en `src/styles/global.css` (bloque `@theme`).
 
-## Publicar en Cloudflare Pages (`[SUBDOMINIO].rg-sistemas.com`)
+## Publicar como Worker con archivos estáticos (recomendado)
+
+El repositorio incluye `wrangler.jsonc`, que sirve la carpeta `dist` como *Workers Static Assets*.
+
+1. Cloudflare → **Workers & Pages → Create → Import a repository** y elijan `rigd-dev/Elopement-Project`.
+2. Build command: `npm run build` · Deploy command: `npx wrangler deploy`.
+3. Variables de entorno de compilación: `NODE_VERSION` = `22` y `SITE_URL` = `https://[SUBDOMINIO].rg-sistemas.com`.
+4. Para el subdominio, descomenten `routes` en `wrangler.jsonc` con el subdominio real. Si `rg-sistemas.com` está en la misma cuenta de Cloudflare, el DNS se crea solo en el siguiente despliegue.
+
+Mientras tanto el sitio queda disponible en `plata-silvestre.<su-cuenta>.workers.dev`.
+
+## Alternativa: Cloudflare Pages (`[SUBDOMINIO].rg-sistemas.com`)
 
 1. Suban el repositorio a GitHub.
 2. Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** y elijan el repositorio.

@@ -1,0 +1,14 @@
+{
+  // Static site: Cloudflare serves the Astro build output (./dist) as Workers Static Assets.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "plata-silvestre",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+
+  // Custom subdomain: uncomment and put the real subdomain once decided.
+  // The zone rg-sistemas.com must be in the same Cloudflare account; DNS is created automatically.
+  // , "routes": [{ "pattern": "SUBDOMINIO.rg-sistemas.com", "custom_domain": true }]
+}
