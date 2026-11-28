@@ -2,7 +2,7 @@
 
 Sitio de una sola página para bodas íntimas, elopements y propuestas en el bosque de **Las Cabañas Mavoro** (Jocotitlán, Edo. Méx.), diseñadas y decoradas a mano por **Brenda Barrios Plata**.
 
-Astro 5 · TypeScript · Tailwind 4 · GSAP + ScrollTrigger · Lenis. Salida estática, sin backend.
+Astro 5 · TypeScript · Tailwind 4 · GSAP + ScrollTrigger · Lenis. Salida estática, sin backend, sin fotos guardadas (se cargan por URL).
 
 ## Correr en local
 
@@ -34,26 +34,37 @@ Todo lo que sigue entre corchetes se muestra en la página resaltado con un recu
 
 Otros puntos de cambio:
 - `public/robots.txt`: la línea `Sitemap:` debe llevar el dominio final.
-- `public/og-image.jpg`: imagen al compartir en redes (1200×630). Reemplazar por una foto real con el logo.
 - `public/favicon.svg`: favicon.
 
-## Cambiar las fotos
+## Fotos
 
-Las fotos actuales son **ilustraciones de ejemplo generadas por código** (no son fotos reales ni de stock). Están en `src/assets/images/` con nombre por función. Para reemplazar una, **guarden una foto con el mismo nombre** (`.jpg`, `.png`, `.webp` o `.avif`) y borren el `.jpg` de ejemplo si cambia la extensión. Se optimiza solo (AVIF/WebP, tamaños responsivos).
+Las fotos **no se guardan en el repositorio**: el sitio las carga por URL desde Pexels (fotos de uso libre, ver `CREDITS.md`). Todo está en un solo archivo: **`src/config/photos.ts`**, un renglón por foto con su función (`hero`, `exp-elopement`, `gallery-01`…).
 
-| Archivo | Dónde se usa | Proporción sugerida |
+Para usar una foto propia (por ejemplo, las de Las Cabañas Mavoro o el trabajo de Brenda), en ese renglón:
+
+1. Quiten `pexels: 123456` y pongan `src: '/photos/hero.jpg'` (con el archivo en `public/photos/`) o `src: 'https://…'`.
+2. Ajusten `ratio` (ancho ÷ alto de la foto) y `alt` (descripción en español).
+3. Opcional: `pos: '30% 50%'` para elegir qué parte se ve cuando la foto se recorta.
+
+| Rol | Dónde se usa | Proporción sugerida |
 | --- | --- | --- |
-| `hero.jpg` | Portada | Horizontal 16:10, con espacio libre a la izquierda para el texto |
-| `manifesto-bg.jpg` | Fondo del manifiesto (se oscurece) | Horizontal |
-| `exp-elopement.jpg`, `exp-propuesta.jpg`, `exp-aniversario.jpg`, `exp-cena.jpg` | Experiencias | Vertical 4:5 |
-| `brenda-portrait.jpg` | Retrato de Brenda (marco de arco) | Vertical 4:5 |
-| `lugar.jpg` | Las Cabañas Mavoro | Horizontal, con la parte baja tranquila (lleva texto encima) |
-| `contacto.jpg` | Fondo del cierre | Horizontal |
-| `gallery-01.jpg` … `gallery-10.jpg` | Galería (se respeta la proporción de cada foto) | Mezclar verticales y horizontales |
+| `hero` | Portada (los novios deben quedar a la **derecha**; a la izquierda va el texto) | Horizontal |
+| `manifesto-bg` | Fondo del manifiesto (se oscurece) | Horizontal |
+| `exp-elopement`, `exp-propuesta`, `exp-aniversario`, `exp-cena` | Experiencias | Vertical 4:5 |
+| `brenda-portrait` | Retrato de Brenda en marco de arco (**hoy es foto de ejemplo**) | Vertical 4:5 |
+| `lugar` | Las Cabañas Mavoro (el texto va abajo) | Horizontal |
+| `contacto` | Fondo del cierre | Horizontal |
+| `gallery-01` … `gallery-10` | Galería (se respeta la proporción de cada foto) | Mezclar verticales y horizontales |
 
-Para regenerar los ejemplos: `node scripts/make-placeholders.mjs --force`. Los textos alternativos de cada foto están en los componentes (`Gallery.astro`, `Experiences.astro`, …); ajústenlos cuando cambien la foto.
+La imagen para compartir en redes (Open Graph) se toma automáticamente de la foto `hero`, recortada a 1200×630.
 
-Pendiente: no se incluyó video de portada; la portada usa un zoom lento (Ken Burns) sobre la foto. Si agregan un video corto (menos de 4 MB, mudo, en loop), se puede incorporar en `Hero.astro`.
+**Ojo:** depender de URLs externas significa que si Pexels cambia o retira una foto, esa imagen dejará de verse. Para producción conviene sustituirlas por fotos propias.
+
+Pendiente: no se incluyó video de portada; la portada usa un zoom lento (Ken Burns) sobre la foto.
+
+## Colores
+
+Paleta romántica: palo de rosa oscuro `#2A1418`, vino `#4B1D2B`, crema `#FBF4EC`, rubor `#F3D9D2`, rosa `#C77B8C` / `#9A4054`, dorado champán `#D9B070`, con el verde pino `#1D3B2F` solo como acento en la sección del lugar. Se definen en `src/styles/global.css` (bloque `@theme`).
 
 ## Publicar en Cloudflare Pages (`[SUBDOMINIO].rg-sistemas.com`)
 
@@ -74,4 +85,4 @@ Pendiente: no se incluyó video de portada; la portada usa un zoom lento (Ken Bu
 - Movimiento: Lenis + GSAP. Con `prefers-reduced-motion` se desactivan scroll suave, parallax, scroll horizontal fijado, luciérnagas, cursor y loader.
 - El scroll horizontal de experiencias solo se fija en pantallas ≥ 1024 px; en móvil es una pila vertical.
 - El formulario no usa servidor: arma un enlace `wa.me` con todos los campos y lo abre.
-- Lighthouse móvil (build local): Rendimiento 97 · Accesibilidad 100 · Buenas prácticas 100 · SEO 100.
+- Lighthouse móvil (build local, con las fotos remotas): Rendimiento 97 · Accesibilidad 100 · Buenas prácticas 100 · SEO 100.

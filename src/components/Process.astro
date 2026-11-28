@@ -7,7 +7,7 @@ const steps = [
   { n: '4', t: 'Ustedes solo lleguen', d: 'Todo estará listo. Solo tienen que disfrutar.' },
 ];
 ---
-<section id="como-funciona" class="section dark-forest vignette overflow-hidden" aria-labelledby="proc-title">
+<section id="como-funciona" class="section dark-wine vignette overflow-hidden" aria-labelledby="proc-title">
   <div class="relative z-[2] mx-auto max-w-[100rem]">
     <p class="eyebrow mb-6">Cómo funciona</p>
     <h2 id="proc-title" class="display h-lg max-w-[14ch]" data-split>Cuatro pasos, <em>cero estrés</em></h2>
@@ -20,9 +20,9 @@ const steps = [
       <ol class="relative grid gap-14 lg:grid-cols-4 lg:gap-10">
         {steps.map((s) => (
           <li class="relative pl-16 lg:pl-0 lg:pt-0" data-step>
-            <span class="display absolute left-0 top-0 grid h-11 w-11 place-items-center rounded-full border border-gold bg-forest text-xl text-gold lg:static lg:mb-10 lg:h-[6.4rem] lg:w-[6.4rem] lg:text-5xl">{s.n}</span>
+            <span class="display absolute left-0 top-0 grid h-11 w-11 place-items-center rounded-full border border-gold bg-wine text-xl text-gold lg:static lg:mb-10 lg:h-[6.4rem] lg:w-[6.4rem] lg:text-5xl">{s.n}</span>
             <h3 class="display text-3xl lg:text-4xl">{s.t}</h3>
-            <p class="mt-3 max-w-xs text-ivory/75">{s.d}</p>
+            <p class="mt-3 max-w-xs text-cream/75">{s.d}</p>
           </li>
         ))}
       </ol>

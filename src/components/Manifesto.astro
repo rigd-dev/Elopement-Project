@@ -1,11 +1,11 @@
 ---
 import Img from './Img.astro';
 ---
-<section id="manifiesto" class="relative flex min-h-[100svh] items-center overflow-hidden bg-pine py-32 vignette" aria-labelledby="manifiesto-txt">
-  <div class="absolute inset-0 opacity-30" aria-hidden="true">
+<section id="manifiesto" class="relative flex min-h-[100svh] items-center overflow-hidden bg-ink py-32 vignette" aria-labelledby="manifiesto-txt">
+  <div class="absolute inset-0 opacity-50" aria-hidden="true">
     <Img name="manifesto-bg" alt="" sizes="100vw" widths={[640, 1200, 2000]} class="h-full w-full object-cover" />
   </div>
-  <div class="absolute inset-0 bg-pine/70" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-ink/80 via-wine/60 to-ink/85" aria-hidden="true"></div>
   <canvas id="fireflies" class="absolute inset-0 z-[1] h-full w-full" aria-hidden="true"></canvas>
 
   <div class="relative z-[2] mx-auto w-full max-w-[100rem] px-[var(--gutter)]">

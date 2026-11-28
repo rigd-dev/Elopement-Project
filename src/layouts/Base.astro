@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { SITE, hasWhatsapp, hasInstagram } from '../config/site';
+import { photoUrl, photoSrcset } from '../config/photos';
 
 interface Props { title?: string; description?: string }
 const {
@@ -10,7 +11,8 @@ const {
 } = Astro.props;
 
 const siteUrl = (Astro.site?.toString() ?? SITE.url).replace(/\/$/, '');
-const ogImage = `${siteUrl}/og-image.jpg`;
+const ogImage = photoUrl('hero', 1200, { height: 630, format: undefined }); // 1200×630 server-side crop
+const heroSet = photoSrcset('hero', [640, 1024, 1600, 2000], 'avif');
 const canonical = `${siteUrl}/`;
 
 const jsonLd = {
@@ -33,7 +35,9 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#14291F" />
+    <meta name="theme-color" content="#2A1418" />
+    <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+    <link rel="preload" as="image" imagesrcset={heroSet} imagesizes="100vw" fetchpriority="high" type="image/avif" crossorigin="anonymous" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content="bodas íntimas Estado de México, elopement Toluca, propuesta de matrimonio en el bosque, boda en cabaña Jocotitlán, boda en el bosque, renovación de votos" />
@@ -58,12 +62,12 @@ const jsonLd = {
     </style>
   </head>
   <body>
-    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:bg-ivory focus:text-pine focus:px-4 focus:py-2">Saltar al contenido</a>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:bg-cream focus:text-ink focus:px-4 focus:py-2">Saltar al contenido</a>
 
-    <div class="loader fixed inset-0 z-[150] place-items-center bg-pine" id="loader" aria-hidden="true">
+    <div class="loader fixed inset-0 z-[150] place-items-center bg-ink" id="loader" aria-hidden="true">
       <div class="flex flex-col items-center gap-6">
-        <Logo class="text-ivory scale-125" />
-        <span class="block h-px w-40 overflow-hidden bg-ivory/20"><span id="loader-bar" class="block h-full w-full origin-left scale-x-0 bg-gold"></span></span>
+        <Logo class="text-cream scale-125" />
+        <span class="block h-px w-40 overflow-hidden bg-cream/20"><span id="loader-bar" class="block h-full w-full origin-left scale-x-0 bg-gold"></span></span>
       </div>
     </div>
 

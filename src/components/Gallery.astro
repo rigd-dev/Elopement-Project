@@ -1,40 +1,26 @@
 ---
-import { getImage } from 'astro:assets';
 import Img from './Img.astro';
-import { image } from '../lib/images';
+import { PHOTOS, photoUrl, type PhotoName } from '../config/photos';
 
-const shots = [
-  ['gallery-01', 'Pareja a contraluz entre los pinos al caer la tarde'],
-  ['gallery-02', 'Mesa larga con velas encendidas en el bosque'],
-  ['gallery-03', 'Arco de flores iluminado entre los árboles'],
-  ['gallery-04', 'Hilos de luces cálidas colgados entre los pinos'],
-  ['gallery-05', 'Cabaña iluminada en el bosque al anochecer'],
-  ['gallery-06', 'Pareja abrazada en el bosque con luz dorada'],
-  ['gallery-07', 'Bosque de pinos con luciérnagas y niebla'],
-  ['gallery-08', 'Arco floral en un claro del bosque'],
-  ['gallery-09', 'Luz dorada filtrándose entre los pinos'],
-  ['gallery-10', 'Cena para dos con velas bajo las estrellas'],
-] as const;
-
-const full = await Promise.all(
-  shots.map(async ([name]) => (await getImage({ src: image(name), width: 1800, format: 'webp', quality: 80 })).src),
-);
+const names = ['gallery-01', 'gallery-02', 'gallery-03', 'gallery-04', 'gallery-05', 'gallery-06', 'gallery-07', 'gallery-08', 'gallery-09', 'gallery-10'] as const satisfies readonly PhotoName[];
+const shots = names.map((n) => [n, PHOTOS[n].alt] as const);
+const full = names.map((n) => photoUrl(n, 1800, { format: 'webp' }));
 ---
-<section id="galeria" class="section bg-pine" aria-labelledby="gal-title">
+<section id="galeria" class="section bg-ink" aria-labelledby="gal-title">
   <div class="mx-auto max-w-[100rem]">
     <div class="mb-14 flex flex-col gap-6 md:mb-20 md:flex-row md:items-end md:justify-between">
       <div>
         <p class="eyebrow mb-6">Galería</p>
         <h2 id="gal-title" class="display h-lg" data-split>Momentos entre <em>pinos</em></h2>
       </div>
-      <p class="max-w-sm text-ivory/70">Imágenes de referencia. Pronto verán aquí las celebraciones reales en {`Las Cabañas Mavoro`}.</p>
+      <p class="max-w-sm text-cream/70">Imágenes de referencia. Pronto verán aquí las celebraciones reales en {`Las Cabañas Mavoro`}.</p>
     </div>
 
     <ul class="columns-2 gap-3 md:columns-3 md:gap-5 [&>li]:mb-3 md:[&>li]:mb-5" id="gallery" role="list">
       {shots.map(([name, alt], i) => (
         <li class="break-inside-avoid">
           <button type="button" class="reveal-img group block w-full" data-lightbox={i} data-full={full[i]} data-alt={alt} aria-label={`Ampliar imagen: ${alt}`}>
-            <Img name={name} alt={alt} sizes="(min-width:768px) 33vw, 50vw" widths={[400, 700, 1000]} class="h-auto w-full transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" />
+            <Img name={name} sizes="(min-width:768px) 33vw, 50vw" widths={[400, 700, 1000]} class="h-auto w-full transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" />
           </button>
         </li>
       ))}
@@ -43,14 +29,14 @@ const full = await Promise.all(
 
   <div id="lightbox" class="lb" role="dialog" aria-modal="true" aria-label="Galería ampliada" aria-hidden="true" inert>
     <img id="lb-img" alt="" />
-    <p id="lb-cap" class="absolute bottom-6 left-0 right-0 px-6 text-center text-sm text-ivory/70"></p>
-    <button type="button" id="lb-close" class="absolute right-4 top-4 grid h-12 w-12 place-items-center text-ivory" aria-label="Cerrar">
+    <p id="lb-cap" class="absolute bottom-6 left-0 right-0 px-6 text-center text-sm text-cream/70"></p>
+    <button type="button" id="lb-close" class="absolute right-4 top-4 grid h-12 w-12 place-items-center text-cream" aria-label="Cerrar">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M5 5l14 14M19 5 5 19"/></svg>
     </button>
-    <button type="button" id="lb-prev" class="absolute left-2 top-1/2 grid h-14 w-14 -translate-y-1/2 place-items-center text-ivory md:left-6" aria-label="Imagen anterior">
+    <button type="button" id="lb-prev" class="absolute left-2 top-1/2 grid h-14 w-14 -translate-y-1/2 place-items-center text-cream md:left-6" aria-label="Imagen anterior">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M15 4 7 12l8 8"/></svg>
     </button>
-    <button type="button" id="lb-next" class="absolute right-2 top-1/2 grid h-14 w-14 -translate-y-1/2 place-items-center text-ivory md:right-6" aria-label="Imagen siguiente">
+    <button type="button" id="lb-next" class="absolute right-2 top-1/2 grid h-14 w-14 -translate-y-1/2 place-items-center text-cream md:right-6" aria-label="Imagen siguiente">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="m9 4 8 8-8 8"/></svg>
     </button>
   </div>

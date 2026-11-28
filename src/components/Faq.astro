@@ -16,9 +16,9 @@ const render = (a: string) => a.split(/(\{N\}|\{PLAN\}|\{X\})/g).map((p) => (p =
       <p class="eyebrow mb-6">Preguntas</p>
       <h2 id="faq-title" class="display h-lg" data-split>Lo que <em>suelen</em> preguntarnos</h2>
     </div>
-    <div class="border-t border-pine/20" id="faq">
+    <div class="border-t border-ink/20" id="faq">
       {faqs.map((f, i) => (
-        <div class="acc-item border-b border-pine/20" data-open="false">
+        <div class="acc-item border-b border-ink/20" data-open="false">
           <h3>
             <button type="button" class="flex w-full items-center justify-between gap-6 py-7 text-left" aria-expanded="false" aria-controls={`faq-${i}`} id={`faq-btn-${i}`}>
               <span class="display text-2xl md:text-3xl">{f.q}</span>
@@ -26,7 +26,7 @@ const render = (a: string) => a.split(/(\{N\}|\{PLAN\}|\{X\})/g).map((p) => (p =
             </button>
           </h3>
           <div class="acc-body" id={`faq-${i}`} role="region" aria-labelledby={`faq-btn-${i}`}>
-            <div><p class="max-w-xl pb-8 text-pine/80">{render(f.a).map((p) => (['[N]', '[PLAN B]', '[X]'].includes(p) ? <Val v={p} /> : p))}</p></div>
+            <div><p class="max-w-xl pb-8 text-ink/80">{render(f.a).map((p) => (['[N]', '[PLAN B]', '[X]'].includes(p) ? <Val v={p} /> : p))}</p></div>
           </div>
         </div>
       ))}
