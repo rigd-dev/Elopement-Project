@@ -75,7 +75,7 @@ El repositorio incluye `wrangler.jsonc`, que sirve la carpeta `dist` como *Worke
 3. Variables de entorno de compilación: `NODE_VERSION` = `22` y `SITE_URL` = `https://[SUBDOMINIO].rg-sistemas.com`.
 4. Para el subdominio, descomenten `routes` en `wrangler.jsonc` con el subdominio real. Si `rg-sistemas.com` está en la misma cuenta de Cloudflare, el DNS se crea solo en el siguiente despliegue.
 
-Mientras tanto el sitio queda disponible en `plata-silvestre.<su-cuenta>.workers.dev`.
+Mientras tanto el sitio queda disponible en `elopement-project.<su-cuenta>.workers.dev`. El `name` de `wrangler.jsonc` debe ser idéntico al nombre del Worker en Cloudflare.
 
 ## Alternativa: Cloudflare Pages (`[SUBDOMINIO].rg-sistemas.com`)
 
