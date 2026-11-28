@@ -1,0 +1,36 @@
+---
+import Img from './Img.astro';
+import { SITE, waLink } from '../config/site';
+const wa = waLink(`Hola, ${SITE.ownerFirstName}. Nos encantaría información para casarnos en el bosque con ${SITE.name}.`);
+---
+<section id="inicio" class="relative flex min-h-[100svh] items-end overflow-hidden bg-pine vignette">
+  <div class="absolute inset-0" data-hero-media>
+    <Img name="hero" alt="Arco de flores iluminado entre pinos al atardecer en un bosque de Jocotitlán" sizes="100vw" widths={[640, 1024, 1600, 2000]} eager class="hero-img h-full w-full object-cover object-[100%_50%] md:object-center" />
+  </div>
+  <div class="absolute inset-0 z-[1] bg-gradient-to-t from-pine via-pine/55 to-pine/30 md:via-pine/40 md:to-pine/25" aria-hidden="true"></div>
+
+  <div class="relative z-[2] mx-auto w-full max-w-[100rem] px-[var(--gutter)] pb-[clamp(6rem,12vh,9rem)] pt-40" data-hero-content>
+    <p class="eyebrow mb-8" data-hero-fade>{SITE.location} · {SITE.venue}</p>
+    <h1 class="display h-xl" data-split data-hero-title>Cásense entre pinos.<br /><em>Solo ustedes dos.</em></h1>
+    <p class="mt-10 max-w-xl text-lg text-ivory/85 md:text-xl" data-hero-fade>
+      Bodas íntimas, elopements y propuestas en el bosque, diseñadas y decoradas a mano por {SITE.ownerFirstName}.
+    </p>
+    <div class="mt-10 flex flex-col gap-4 sm:flex-row" data-hero-fade>
+      <a href="#paquetes" class="btn btn-gold" data-magnetic>Ver paquetes</a>
+      <a href={wa} class="btn btn-ghost" target="_blank" rel="noopener" data-magnetic>Escríbannos por WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="absolute bottom-8 right-[var(--gutter)] z-[2] hidden flex-col items-center gap-3 md:flex" aria-hidden="true" data-hero-fade>
+    <span class="text-[0.62rem] uppercase tracking-[0.35em] [writing-mode:vertical-rl]">Desciendan</span>
+    <span class="relative block h-16 w-px overflow-hidden bg-ivory/25"><span class="scroll-line absolute inset-x-0 top-0 h-1/2 bg-gold"></span></span>
+  </div>
+</section>
+
+<style>
+  .hero-img { animation: kenburns 28s ease-out forwards; transform-origin: 55% 60%; }
+  @keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+  .scroll-line { animation: drip 2.2s var(--ease-out-expo) infinite; }
+  @keyframes drip { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+  @media (prefers-reduced-motion: reduce) { .hero-img { animation: none; transform: none; } }
+</style>

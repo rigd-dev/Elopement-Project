@@ -1,0 +1,39 @@
+---
+import Logo from './Logo.astro';
+const links = [
+  { href: '#experiencias', label: 'Experiencias' },
+  { href: '#paquetes', label: 'Paquetes' },
+  { href: '#como-funciona', label: 'Cómo funciona' },
+  { href: '#galeria', label: 'Galería' },
+  { href: '#preguntas', label: 'Preguntas' },
+];
+---
+<header id="nav" class="nav fixed inset-x-0 top-0 z-[100]">
+  <div class="mx-auto flex h-[4.5rem] max-w-[100rem] items-center justify-between px-[var(--gutter)]">
+    <a href="#inicio" aria-label="Plata Silvestre, inicio" class="relative z-[102]"><Logo /></a>
+
+    <nav aria-label="Principal" class="hidden items-center gap-9 lg:flex">
+      {links.map((l) => <a href={l.href} class="link-u text-[0.72rem] uppercase tracking-[0.24em]">{l.label}</a>)}
+      <a href="#contacto" class="btn btn-gold !py-3 !px-6 !min-h-0" data-magnetic>Reservar fecha</a>
+    </nav>
+
+    <button id="menu-btn" class="relative z-[102] grid h-12 w-12 place-items-center lg:hidden" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <span class="relative block h-3 w-7">
+        <span class="absolute left-0 top-0 h-px w-full bg-ivory transition-transform duration-500" data-bar="1"></span>
+        <span class="absolute left-0 bottom-0 h-px w-full bg-ivory transition-transform duration-500" data-bar="2"></span>
+      </span>
+    </button>
+  </div>
+
+</header>
+<div id="menu" class="menu fixed inset-0 z-[99] flex flex-col justify-center bg-pine px-[var(--gutter)] lg:hidden" role="dialog" aria-modal="true" aria-label="Menú" inert>
+  <ul class="flex flex-col gap-2">
+    {links.map((l, i) => (
+      <li class="overflow-hidden">
+        <a href={l.href} class="menu-link display block py-2 text-[clamp(2.4rem,11vw,4rem)]" style={`transition-delay:${0.25 + i * 0.07}s`}>{l.label}</a>
+      </li>
+    ))}
+  </ul>
+  <a href="#contacto" class="btn btn-gold mt-10 self-start menu-link" style="transition-delay:0.7s">Reservar fecha</a>
+</div>
+

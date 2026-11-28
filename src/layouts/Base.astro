@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { SITE, hasWhatsapp, hasInstagram } from '../config/site';
+
+interface Props { title?: string; description?: string }
+const {
+  title = `Bodas íntimas y elopement en el bosque | ${SITE.name} · Estado de México`,
+  description = `Bodas íntimas, elopements en el bosque, propuestas de matrimonio y boda en cabaña en Jocotitlán, Estado de México. Para parejas de Toluca, CDMX y Querétaro. Diseñado y decorado a mano por ${SITE.ownerFirstName}.`,
+} = Astro.props;
+
+const siteUrl = (Astro.site?.toString() ?? SITE.url).replace(/\/$/, '');
+const ogImage = `${siteUrl}/og-image.jpg`;
+const canonical = `${siteUrl}/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: SITE.name,
+  description,
+  url: canonical,
+  image: ogImage,
+  founder: { '@type': 'Person', name: SITE.owner },
+  address: { '@type': 'PostalAddress', addressLocality: 'Jocotitlán', addressRegion: 'Estado de México', addressCountry: 'MX' },
+  areaServed: ['Toluca', 'Ciudad de México', 'Querétaro', 'Estado de México'],
+  knowsAbout: ['bodas íntimas', 'elopement', 'propuestas de matrimonio', 'renovación de votos', 'cenas románticas'],
+  ...(hasWhatsapp ? { telephone: `+${SITE.whatsappNumber}` } : {}),
+  ...(hasInstagram ? { sameAs: [`https://instagram.com/${SITE.instagram.replace('@', '')}`] } : {}),
+};
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14291F" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="bodas íntimas Estado de México, elopement Toluca, propuesta de matrimonio en el bosque, boda en cabaña Jocotitlán, boda en el bosque, renovación de votos" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <style is:global>
+      .loader { display: none; }
+      .js .loader { display: grid; }
+    </style>
+  </head>
+  <body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:bg-ivory focus:text-pine focus:px-4 focus:py-2">Saltar al contenido</a>
+
+    <div class="loader fixed inset-0 z-[150] place-items-center bg-pine" id="loader" aria-hidden="true">
+      <div class="flex flex-col items-center gap-6">
+        <Logo class="text-ivory scale-125" />
+        <span class="block h-px w-40 overflow-hidden bg-ivory/20"><span id="loader-bar" class="block h-full w-full origin-left scale-x-0 bg-gold"></span></span>
+      </div>
+    </div>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+    <slot />
+
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+---
+import Img from './Img.astro';
+import { SITE, hasMaps } from '../config/site';
+const mapsHref = hasMaps
+  ? SITE.mapsLink
+  : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${SITE.venue} ${SITE.location}`);
+---
+<section id="lugar" class="relative flex min-h-[100svh] items-end overflow-hidden bg-pine vignette" aria-labelledby="lugar-title">
+  <div class="absolute inset-0 h-[115%] -top-[7%]" data-venue-media>
+    <Img name="lugar" alt="Cabaña con ventanas iluminadas entre pinos en Las Cabañas Mavoro, Jocotitlán" sizes="100vw" widths={[640, 1200, 2000]} class="h-full w-full object-cover" />
+  </div>
+  <div class="absolute inset-0 z-[1] bg-gradient-to-t from-pine/95 via-pine/70 to-pine/30 md:via-pine/50 md:to-pine/20" aria-hidden="true"></div>
+
+  <div class="relative z-[2] mx-auto grid w-full max-w-[100rem] gap-10 px-[var(--gutter)] py-24 md:grid-cols-[1.4fr_1fr] md:items-end md:py-32">
+    <div>
+      <p class="eyebrow mb-6">El lugar</p>
+      <h2 id="lugar-title" class="display h-lg" data-split>{SITE.venue}</h2>
+      <p class="mt-4 text-sm uppercase tracking-[0.25em] text-ivory/70">{SITE.location}</p>
+    </div>
+    <div>
+      <p class="max-w-md text-lg text-ivory/85">
+        Un hotel ecoturístico de cabañas dentro de un bosque de pinos. Aquí no hay salones ni multitudes: solo aire de montaña, la privacidad de su propio rincón del bosque y cabañas donde quedarse a dormir después del sí.
+      </p>
+      <a href={mapsHref} target="_blank" rel="noopener" class="btn btn-ghost mt-8" data-magnetic>
+        Cómo llegar
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
