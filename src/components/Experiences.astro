@@ -1,0 +1,36 @@
+---
+import Img from './Img.astro';
+import type { PhotoName } from '../config/photos';
+const items: { n: string; img: PhotoName; title: string; text: string; alt?: string }[] = [
+  { n: '01', img: 'exp-elopement', title: 'Elopement en el bosque', text: 'Ceremonia simbólica bajo un arco de flores, votos, brindis y fotos entre los pinos.' },
+  { n: '02', img: 'exp-propuesta', title: 'Propuesta de matrimonio', text: 'Preparamos el lugar en secreto: luces, flores y el momento perfecto para la pregunta.' },
+  { n: '03', img: 'exp-aniversario', title: 'Aniversario o renovación de votos', text: 'Para volver a decir que sí, con la misma emoción y sin la presión de una gran fiesta.' },
+  { n: '04', img: 'exp-cena', title: 'Cena o picnic romántico', text: 'Una mesa decorada solo para dos, al atardecer o con velas bajo las estrellas.' },
+];
+---
+<section id="experiencias" class="exp relative light on-light" aria-labelledby="exp-title">
+  <div class="exp-pin lg:h-screen lg:overflow-hidden">
+    <div class="exp-track flex flex-col gap-16 px-[var(--gutter)] py-24 lg:h-full lg:flex-row lg:items-center lg:gap-[6vw] lg:py-0 lg:pr-[10vw] lg:will-change-transform">
+      <div class="exp-panel lg:w-[34vw] lg:shrink-0">
+        <p class="eyebrow mb-6">Experiencias</p>
+        <h2 id="exp-title" class="display h-lg" data-split>Cuatro formas de decir <em>sí</em></h2>
+        <p class="mt-8 max-w-md text-ink/75">Cada una se diseña a mano para ustedes: las flores, las velas, la luz y el lugar exacto del bosque.</p>
+        <p class="mt-10 hidden text-[0.7rem] uppercase tracking-[0.3em] text-rosedeep lg:block" aria-hidden="true">Sigan bajando →</p>
+      </div>
+
+      {items.map((it) => (
+        <article class="exp-panel group relative lg:w-[min(52vw,62vh*1.1)] lg:shrink-0">
+          <div class="reveal-img aspect-[4/5] w-full lg:aspect-auto lg:h-[72vh]">
+            <Img name={it.img} sizes="(min-width:1024px) 52vw, 92vw" widths={[480, 800, 1200]} class="h-full w-full" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" aria-hidden="true"></div>
+          </div>
+          <div class="relative -mt-28 bg-gradient-to-t from-ink via-ink/85 to-transparent px-6 pb-2 pt-12 text-cream lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:p-10 lg:pt-24">
+            <span class="display text-gold/90 text-5xl lg:text-7xl">{it.n}</span>
+            <h3 class="display mt-2 text-[clamp(1.9rem,3vw,3rem)]">{it.title}</h3>
+            <p class="mt-3 max-w-md text-cream/85">{it.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,59 @@
+---
+import Img from './Img.astro';
+import { SITE, hasInstagram } from '../config/site';
+---
+<section id="contacto" class="relative overflow-hidden bg-ink vignette" aria-labelledby="contacto-title">
+  <div class="absolute inset-0" aria-hidden="true">
+    <Img name="contacto" alt="" sizes="100vw" widths={[640, 1200, 2000]} class="h-full w-full object-cover" />
+  </div>
+  <div class="absolute inset-0 z-[1] bg-gradient-to-br from-wine/85 via-ink/80 to-ink/90" aria-hidden="true"></div>
+
+  <div class="section relative z-[2] mx-auto grid max-w-[100rem] gap-16 lg:grid-cols-[1fr_1fr] lg:gap-24">
+    <div>
+      <p class="eyebrow mb-6">Contacto</p>
+      <h2 id="contacto-title" class="display h-lg max-w-[12ch]" data-split>¿Ya tienen una fecha <em>en mente?</em></h2>
+      <p class="mt-10 max-w-md text-lg text-cream/80">Cuéntennos su historia. {SITE.ownerFirstName} les responde personalmente por WhatsApp.</p>
+      <p class="mt-10 text-sm uppercase tracking-[0.25em] text-cream/70">
+        Instagram ·
+        {hasInstagram
+          ? <a class="link-u text-gold" href={`https://instagram.com/${SITE.instagram.replace('@', '')}`} target="_blank" rel="noopener">{SITE.instagram}</a>
+          : <span class="placeholder-tag">@[INSTAGRAM]</span>}
+      </p>
+    </div>
+
+    <form id="contact-form" class="grid gap-7" novalidate aria-label="Formulario de contacto">
+      <div>
+        <label for="f-nombres" class="eyebrow">Sus nombres *</label>
+        <input id="f-nombres" name="nombres" class="field" type="text" autocomplete="name" placeholder="Ana y Luis" required />
+      </div>
+      <div class="grid gap-7 sm:grid-cols-2">
+        <div>
+          <label for="f-fecha" class="eyebrow">Fecha tentativa</label>
+          <input id="f-fecha" name="fecha" class="field [color-scheme:dark]" type="date" />
+        </div>
+        <div>
+          <label for="f-invitados" class="eyebrow">Número de invitados</label>
+          <input id="f-invitados" name="invitados" class="field" type="number" min="0" inputmode="numeric" placeholder="Solo nosotros dos" />
+        </div>
+      </div>
+      <div>
+        <label for="f-tipo" class="eyebrow">Tipo de celebración *</label>
+        <select id="f-tipo" name="tipo" class="field" required>
+          <option value="" disabled selected>Elijan una opción</option>
+          <option>Elopement en el bosque</option>
+          <option>Propuesta de matrimonio</option>
+          <option>Aniversario o renovación de votos</option>
+          <option>Cena o picnic romántico</option>
+          <option>Otra idea</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-mensaje" class="eyebrow">Mensaje</label>
+        <textarea id="f-mensaje" name="mensaje" rows="3" class="field resize-none" placeholder="Cuéntennos cómo lo imaginan"></textarea>
+      </div>
+      <p id="form-error" class="min-h-5 text-sm text-blush" role="alert"></p>
+      <button type="submit" class="btn btn-gold self-start" data-magnetic>Enviar por WhatsApp</button>
+      <p class="text-xs text-cream/70">Se abrirá WhatsApp con su mensaje ya escrito. No guardamos sus datos en ningún servidor.</p>
+    </form>
+  </div>
+</section>

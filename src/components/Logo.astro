@@ -1,0 +1,14 @@
+---
+import { SITE } from '../config/site';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const parts = SITE.name.split(' ');
+const first = parts.slice(0, -1).join(' ') || SITE.name;
+const last = parts.length > 1 ? parts[parts.length - 1] : '';
+---
+<span class={`inline-flex items-center gap-3 ${cls}`}>
+  <svg width="22" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true" class="text-gold shrink-0">
+    <path d="M32 6 L45 26 H38 L48 42 H36 V58 H28 V42 H16 L26 26 H19 Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+  </svg>
+  <span class="display text-[1.55rem] leading-none tracking-tight">{first}{last && <> <em>{last}</em></>}</span>
+</span>

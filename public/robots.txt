@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://plata-silvestre.rg-sistemas.com/sitemap-index.xml

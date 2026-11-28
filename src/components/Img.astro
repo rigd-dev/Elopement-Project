@@ -1,0 +1,38 @@
+---
+import { PHOTOS, photoUrl, photoSrcset, type PhotoName, type Photo } from '../config/photos';
+
+interface Props {
+  name: PhotoName;
+  /** Overrides the alt in photos.ts. Use "" for a purely decorative image. */
+  alt?: string;
+  sizes?: string;
+  widths?: number[];
+  eager?: boolean;
+  class?: string;
+}
+const { name, alt, sizes = '100vw', widths = [480, 800, 1200, 1800], eager = false, class: cls } = Astro.props;
+const photo: Photo = PHOTOS[name];
+const maxW = Math.max(...widths);
+const midW = widths[Math.floor(widths.length / 2)];
+const height = Math.round(maxW / photo.ratio);
+const text = alt ?? photo.alt;
+---
+<picture>
+  {!photo.src && <source type="image/avif" srcset={photoSrcset(name, widths, 'avif')} sizes={sizes} />}
+  {!photo.src && <source type="image/webp" srcset={photoSrcset(name, widths, 'webp')} sizes={sizes} />}
+  <img
+    src={photoUrl(name, midW)}
+    srcset={photoSrcset(name, widths)}
+    sizes={sizes}
+    width={maxW}
+    height={height}
+    alt={text}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding={eager ? 'sync' : 'async'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    referrerpolicy="no-referrer"
+    crossorigin={photo.src && !photo.src.startsWith("http") ? undefined : "anonymous"}
+    class={cls}
+    style={photo.pos ? `object-position:${photo.pos}` : undefined}
+  />
+</picture>

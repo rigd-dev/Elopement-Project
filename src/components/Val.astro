@@ -1,0 +1,7 @@
+---
+/** Renders a config value; if it is still a [PLACEHOLDER] it is highlighted so nothing slips through unnoticed. */
+interface Props { v: string }
+const { v } = Astro.props;
+const isPh = v.startsWith('[') && v.endsWith(']');
+---
+{isPh ? <span class="placeholder-tag" title="Pendiente de completar en src/config/site.ts">{v}</span> : <span>{v}</span>}
