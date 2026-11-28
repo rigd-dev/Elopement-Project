@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SITE, waLink } from '../config/site';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
@@ -140,7 +141,7 @@ function scrollAnimations() {
 
   // Hero parallax
   gsap.to('[data-hero-media]', {
-    yPercent: 16, ease: 'none',
+    yPercent: 12, ease: 'none',
     scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: true },
   });
   gsap.to('[data-hero-content]', {
@@ -165,15 +166,16 @@ function scrollAnimations() {
       if (i < words.length - 1) manifesto.appendChild(document.createTextNode(' '));
       return s;
     });
-    gsap.set(spans, { opacity: 0.16 });
+    gsap.set(spans, { opacity: 0.16, willChange: 'opacity' }); // own tiny layer: opacity changes never repaint text
     gsap.to(spans, {
       opacity: 1, ease: 'none', stagger: 0.12,
-      scrollTrigger: { trigger: manifesto, start: 'top 78%', end: 'bottom 52%', scrub: 0.6 },
+      scrollTrigger: { trigger: manifesto, start: 'top 78%', end: 'bottom 52%', scrub: true },
     });
   }
 
-  // Image clip-path reveals (experiences panels are handled with the horizontal scroll)
+  // Image reveals (experiences panels on desktop are handled with the horizontal scroll)
   $$('.reveal-img').forEach((el) => {
+    prepReveal(el);
     if (el.closest('.exp') && matchMedia('(min-width: 1024px)').matches) return;
     ScrollTrigger.create({ trigger: el, start: 'top 90%', onEnter: () => revealImage(el), onLeave: () => revealImage(el) });
   });
@@ -204,15 +206,24 @@ function scrollAnimations() {
   }
 }
 
+/** Adds the curtain (once) and pre-scales the photo. Everything animated here is transform-only. */
+function prepReveal(el: Element) {
+  if (el.classList.contains('is-in') || $('.reveal-cover', el)) return;
+  const cover = document.createElement('span');
+  cover.className = 'reveal-cover';
+  cover.setAttribute('aria-hidden', 'true');
+  el.appendChild(cover);
+  const img = $('img', el);
+  if (img) gsap.set(img, { scale: 1.2 });
+}
+
 function revealImage(el: Element) {
   if (el.classList.contains('is-in')) return;
-  const img = $('img', el);
-  gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, {
-    clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.out',
-    onComplete: () => { gsap.set(el, { clearProps: 'clipPath' }); },
-  });
   el.classList.add('is-in');
-  if (img) gsap.fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1.9, ease: 'expo.out', onComplete: () => { gsap.set(img, { clearProps: 'transform' }); } });
+  const cover = $('.reveal-cover', el);
+  const img = $('img', el);
+  if (cover) gsap.to(cover, { scaleY: 0, duration: 1.4, ease: 'expo.out', onComplete: () => { cover.hidden = true; cover.style.display = 'none'; } });
+  if (img) gsap.to(img, { scale: 1, duration: 1.9, ease: 'expo.out', onComplete: () => { gsap.set(img, { clearProps: 'transform,willChange' }); } });
 }
 
 /* Pinned horizontal scroll for experiences (desktop only) */
@@ -234,73 +245,46 @@ function horizontalExperiences() {
       x: () => -distance(), ease: 'none',
       scrollTrigger: {
         trigger: pin, start: 'top top', end: () => `+=${distance()}`,
-        pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true,
+        pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true,
       },
     });
     // each panel image wipes in when the horizontal track brings it into view
     $$('.exp .reveal-img').forEach((el) => {
+      prepReveal(el);
       ScrollTrigger.create({
         trigger: el, containerAnimation: tween, start: 'left 92%', onEnter: () => revealImage(el), onLeave: () => revealImage(el),
       });
     });
-    return () => { $$('.exp .reveal-img').forEach((el) => { gsap.set(el, { clearProps: 'all' }); }); };
   });
 }
 
 /* ------------------------------------------------------------------ */
-/* Fireflies (canvas, pauses offscreen)                                */
+/* Fireflies — plain elements animated with CSS transform/opacity only */
+/* (compositor-only: no canvas, no per-frame JavaScript or repaints)   */
 /* ------------------------------------------------------------------ */
 function fireflies() {
-  const canvas = $<HTMLCanvasElement>('#fireflies');
-  if (!canvas) return;
-  if (reduceMotion) { canvas.remove(); return; }
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  const host = $('#fireflies');
+  if (!host) return;
+  if (reduceMotion) { host.hidden = true; return; }
 
-  type Fly = { x: number; y: number; r: number; vx: number; vy: number; phase: number; speed: number };
-  let w = 0, h = 0, flies: Fly[] = [], running = false, raf = 0;
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const count = window.innerWidth < 640 ? 12 : 26;
+  const rnd = (min: number, max: number) => min + Math.random() * (max - min);
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < count; i++) {
+    const f = document.createElement('i');
+    f.className = 'ff';
+    f.style.cssText =
+      `--x:${rnd(0, 100).toFixed(1)}%;--y:${rnd(8, 100).toFixed(1)}%;--s:${rnd(16, 44).toFixed(0)}px;` +
+      `--dx:${rnd(-70, 70).toFixed(0)}px;--dy:${rnd(-190, -50).toFixed(0)}px;` +
+      `--d:${rnd(9, 18).toFixed(1)}s;--g:${rnd(2.6, 5.5).toFixed(1)}s;--delay:${(-rnd(0, 12)).toFixed(1)}s`;
+    frag.appendChild(f);
+  }
+  host.appendChild(frag);
 
-  const resize = () => {
-    const rect = canvas.getBoundingClientRect();
-    w = rect.width; h = rect.height;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = w < 640 ? 18 : 38;
-    flies = Array.from({ length: count }, () => ({
-      x: Math.random() * w, y: Math.random() * h, r: 1.2 + Math.random() * 2.2,
-      vx: (Math.random() - 0.5) * 0.25, vy: -0.05 - Math.random() * 0.25,
-      phase: Math.random() * Math.PI * 2, speed: 0.4 + Math.random() * 0.9,
-    }));
-  };
-
-  const frame = (t: number) => {
-    ctx.clearRect(0, 0, w, h);
-    for (const f of flies) {
-      f.x += f.vx + Math.sin(t / 1800 + f.phase) * 0.15;
-      f.y += f.vy;
-      if (f.y < -20) { f.y = h + 20; f.x = Math.random() * w; }
-      if (f.x < -20) f.x = w + 20; else if (f.x > w + 20) f.x = -20;
-      const a = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t / 1000 * f.speed + f.phase));
-      const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 7);
-      g.addColorStop(0, `rgba(240, 207, 138, ${a})`);
-      g.addColorStop(0.3, `rgba(216, 180, 106, ${a * 0.35})`);
-      g.addColorStop(1, 'rgba(216, 180, 106, 0)');
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 7, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = `rgba(255, 243, 207, ${a})`;
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 0.6, 0, Math.PI * 2); ctx.fill();
-    }
-    if (running) raf = requestAnimationFrame(frame);
-  };
-
-  resize();
-  let rt = 0;
-  window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(resize, 200); });
+  // Pause the animations while the section is offscreen.
   new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && !running) { running = true; raf = requestAnimationFrame(frame); }
-    else if (!entry.isIntersecting) { running = false; cancelAnimationFrame(raf); }
-  }, { rootMargin: '80px' }).observe(canvas);
+    host.classList.toggle('is-paused', !entry.isIntersecting);
+  }, { rootMargin: '80px' }).observe(host);
 }
 
 /* ------------------------------------------------------------------ */
@@ -308,27 +292,43 @@ function fireflies() {
 /* ------------------------------------------------------------------ */
 function pointerEffects() {
   if (!finePointer || reduceMotion) return;
-  const cursor = $('#cursor');
-  if (cursor) {
+  const dot = $('#cursor');
+  const ring = $('#cursor-ring');
+  if (dot && ring) {
     document.documentElement.classList.add('has-cursor');
-    const x = gsap.quickTo(cursor, 'x', { duration: 0.25, ease: 'power3' });
-    const y = gsap.quickTo(cursor, 'y', { duration: 0.25, ease: 'power3' });
-    window.addEventListener('mousemove', (e) => { cursor.classList.add('is-active'); x(e.clientX); y(e.clientY); }, { passive: true });
-    document.addEventListener('mouseleave', () => cursor.classList.remove('is-active'));
-    document.addEventListener('mouseover', (e) => {
-      const hit = (e.target as Element).closest('a, button, [data-lightbox], label');
-      cursor.classList.toggle('is-hover', !!hit);
+    let mx = 0, my = 0, rx = 0, ry = 0, raf = 0, shown = false;
+    // The ring eases toward the pointer; the loop sleeps as soon as it arrives.
+    const loop = () => {
+      rx += (mx - rx) * 0.22; ry += (my - ry) * 0.22;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      raf = Math.abs(mx - rx) > 0.15 || Math.abs(my - ry) > 0.15 ? requestAnimationFrame(loop) : 0;
+    };
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`; // no lag: feels like the real pointer
+      if (!shown) { shown = true; rx = mx; ry = my; dot.classList.add('is-active'); ring.classList.add('is-active'); }
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => {
+      shown = false; dot.classList.toggle('is-active', false); ring.classList.toggle('is-active', false);
     });
+    document.addEventListener('pointerover', (e) => {
+      ring.classList.toggle('is-hover', !!(e.target as Element).closest('a, button, [data-lightbox], label'));
+    }, { passive: true });
   }
+
   $$('[data-magnetic]').forEach((el) => {
     const mx = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3' });
     const my = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3' });
-    el.addEventListener('mousemove', (e) => {
-      const r = el.getBoundingClientRect();
-      mx((e.clientX - (r.left + r.width / 2)) * 0.28);
-      my((e.clientY - (r.top + r.height / 2)) * 0.4);
-    });
-    el.addEventListener('mouseleave', () => { mx(0); my(0); });
+    let rect: DOMRect | null = null; // measured once on enter, not on every move (avoids forced layout)
+    el.addEventListener('pointerenter', () => { rect = el.getBoundingClientRect(); });
+    el.addEventListener('pointermove', (e) => {
+      if (!rect) return;
+      mx(((e as PointerEvent).clientX - (rect.left + rect.width / 2)) * 0.28);
+      my(((e as PointerEvent).clientY - (rect.top + rect.height / 2)) * 0.4);
+    }, { passive: true });
+    el.addEventListener('pointerleave', () => { rect = null; mx(0); my(0); });
   });
 }
 

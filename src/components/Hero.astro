@@ -4,9 +4,11 @@ import { SITE, waLink } from '../config/site';
 const wa = waLink(`Hola, ${SITE.ownerFirstName}. Nos encantaría información para casarnos en el bosque con ${SITE.name}.`);
 ---
 <section id="inicio" class="relative flex min-h-[100svh] items-end overflow-hidden bg-ink vignette">
-  <div class="absolute inset-x-0 top-0 h-[58%] [-webkit-mask-image:linear-gradient(to_bottom,#000_62%,transparent)] [mask-image:linear-gradient(to_bottom,#000_62%,transparent)] md:inset-y-0 md:left-auto md:right-0 md:h-auto md:w-[76%] md:[-webkit-mask-image:linear-gradient(to_right,transparent,#000_38%)] md:[mask-image:linear-gradient(to_right,transparent,#000_38%)]" data-hero-media>
+  <div class="absolute inset-x-0 top-0 h-[58%] will-change-transform md:inset-y-0 md:left-auto md:right-0 md:h-auto md:w-[70%]" data-hero-media>
     <Img name="hero" sizes="100vw" widths={[640, 1024, 1600, 2000]} eager class="hero-img h-full w-full object-cover object-[100%_50%] md:object-center" />
   </div>
+  <!-- soft photo edge (a plain gradient overlay is far cheaper than a CSS mask on a moving layer) -->
+  <div class="absolute inset-x-0 top-[34%] z-[1] h-[24%] bg-gradient-to-t from-ink to-transparent md:inset-y-0 md:left-[30%] md:right-auto md:top-0 md:h-auto md:w-[28%] md:bg-gradient-to-r" aria-hidden="true"></div>
   <div class="absolute inset-0 z-[1] bg-gradient-to-t from-ink via-ink/30 to-transparent md:via-ink/25" aria-hidden="true"></div>
   <div class="absolute inset-x-0 top-0 z-[1] h-40 bg-gradient-to-b from-ink/70 to-transparent" aria-hidden="true"></div>
 
